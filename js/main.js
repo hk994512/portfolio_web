@@ -1,60 +1,4 @@
 document.addEventListener("DOMContentLoaded", function () {
-  /* ── Splash Screen ────────────────────────────────────────────────── */
-  const splash = document.getElementById("splashScreen");
-  if (splash) {
-    // Lock scroll while splash is visible
-    document.body.style.overflow = "hidden";
-    document.body.style.opacity = "0";
-
-    // Show the body (splash sits on top at z-index 9999)
-    setTimeout(function () {
-      document.body.style.transition = "opacity 0.01s";
-      document.body.style.opacity = "1";
-    }, 50);
-
-    // Animate loading bar + live counter via requestAnimationFrame
-    const bar = document.getElementById("splashBar");
-    const counter = document.getElementById("splashCounter");
-    const DURATION = 1600; // ms — matches total reveal time
-    const DELAY = 300; // slight delay before bar starts
-
-    setTimeout(function () {
-      const start = performance.now();
-
-      function easeOut(t) {
-        // Slow down near 100% (mirrors the CSS 80%→100% slowdown)
-        return t < 0.8 ? (t / 0.8) * 0.88 : 0.88 + ((t - 0.8) / 0.2) * 0.12;
-      }
-
-      function tick(now) {
-        const elapsed = Math.min(now - start, DURATION);
-        const t = elapsed / DURATION;
-        const pct = Math.round(easeOut(t) * 100);
-
-        if (bar) bar.style.width = pct + "%";
-        if (counter) counter.textContent = pct + "%";
-
-        if (elapsed < DURATION) {
-          requestAnimationFrame(tick);
-        } else {
-          if (bar) bar.style.width = "100%";
-          if (counter) counter.textContent = "100%";
-        }
-      }
-
-      requestAnimationFrame(tick);
-    }, DELAY);
-
-    // After loading finishes, zoom-out splash and reveal page
-    setTimeout(function () {
-      splash.classList.add("hide");
-      document.body.style.overflow = "";
-      setTimeout(function () {
-        splash.style.display = "none";
-      }, 550);
-    }, 1800);
-  }
-
   /* ══════════════════════════════════════════════════════════════════
      FIREBASE / FIRESTORE — SETUP
      1. Go to https://console.firebase.google.com → create/open a project
@@ -83,18 +27,6 @@ document.addEventListener("DOMContentLoaded", function () {
   if (firebaseReady) {
     firebase.initializeApp(firebaseConfig);
     db = firebase.firestore();
-  }
-
-  /* ── Lottie animation ─────────────────────────────────────────────── */
-  const lottieContainer = document.getElementById("lottieContainer");
-  if (lottieContainer && typeof lottie !== "undefined") {
-    lottie.loadAnimation({
-      container: lottieContainer,
-      renderer: "svg",
-      loop: true,
-      autoplay: true,
-      path: "assets/animations/developer skills.json",
-    });
   }
 
   /* ── Navbar / scroll-to-top button (optional element) ───────────── */
@@ -236,7 +168,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  /* ── Contact form with EmailJS ────────────────────────────────────── */
+  /* ── Contact form with Firestore ────────────────────────────────── */
   /* Form has only two fields: email and message. There is no phone
      field in the HTML, so it must never be referenced here — doing so
      throws a TypeError and silently breaks the whole submit handler. */

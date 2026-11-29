@@ -402,7 +402,7 @@
 
 .form-group textarea {
   resize: vertical;
-  min-height: 130px;
+  min-height: 64px;
 }
 
 .form-row {

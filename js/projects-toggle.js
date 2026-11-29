@@ -1,9 +1,7 @@
 // "View All Projects" button for the #works section
 (function () {
-  // Number of projects visible before clicking the button
-  var INITIAL_COUNT = 3;
-  // true: the FEATURED project stays first. false: shuffle it too
-  var KEEP_FEATURED_FIRST = true;
+  // Number of projects visible before clicking the button (4 on small/tablet 2-col, 3 on desktop 3-col)
+  var INITIAL_COUNT = window.innerWidth <= 900 ? 4 : 3;
 
   var grid = document.querySelector("#works .works-grid");
   if (!grid) return;
@@ -21,15 +19,7 @@
     return list;
   }
 
-  function isPinned(card) {
-    return KEEP_FEATURED_FIRST && card.classList.contains("featured");
-  }
-
-  var pinned = cards.filter(isPinned);
-  var others = cards.filter(function (card) {
-    return !isPinned(card);
-  });
-  cards = pinned.concat(shuffle(others));
+  cards = shuffle(cards);
 
   cards.forEach(function (card, index) {
     grid.appendChild(card); // moves the card into its new position
