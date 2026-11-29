@@ -69,58 +69,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   });
 
-  /* ── Active nav on scroll ─────────────────────────────────────────── */
-  const sections = document.querySelectorAll("section[id]");
-  const navLinks = document.querySelectorAll(".nav-links a");
-
-  function setActiveNav() {
-    // Force contact active if user is scrolled to the absolute bottom of page
-    const isAtBottom =
-      window.innerHeight + window.scrollY >=
-      document.documentElement.scrollHeight - 5;
-    if (isAtBottom) {
-      navLinks.forEach((a) => {
-        a.classList.remove("active");
-        const aSection = a.getAttribute("data-section");
-        const aHref = a.getAttribute("href");
-        if (aSection === "contact" || aHref === "#contact") {
-          a.classList.add("active");
-        }
-      });
-      return;
-    }
-
-    const scrollY = window.scrollY + 90;
-    sections.forEach((sec) => {
-      const top = sec.offsetTop;
-      const height = sec.offsetHeight;
-      const id = sec.getAttribute("id");
-      if (scrollY >= top && scrollY < top + height) {
-        navLinks.forEach((a) => {
-          a.classList.remove("active");
-          const aSection = a.getAttribute("data-section");
-          const aHref = a.getAttribute("href");
-          if (aSection === id || aHref === "#" + id) {
-            a.classList.add("active");
-          }
-        });
-      }
-    });
-    if (window.scrollY < 80) {
-      navLinks.forEach((a) => {
-        a.classList.remove("active");
-        if (
-          a.getAttribute("data-section") === "hero" ||
-          a.getAttribute("href") === "#"
-        ) {
-          a.classList.add("active");
-        }
-      });
-    }
-  }
-
   function handleScroll() {
-    setActiveNav();
     if (scrollTopBtn) {
       scrollTopBtn.classList.toggle("show", window.scrollY > 400);
     }

@@ -35,15 +35,18 @@
   /* ── Scroll spy ─────────────────────────────────────────── */
   function spy() {
     if (!sections.length) return;
+    var ordered = sections.slice().sort(function (a, b) {
+      return a.el.getBoundingClientRect().top - b.el.getBoundingClientRect().top;
+    });
     var probe = window.innerHeight * 0.35;
     var current = null;
-    sections.forEach(function (s) {
+    ordered.forEach(function (s) {
       if (s.el.getBoundingClientRect().top <= probe) current = s.link;
     });
     var atBottom =
       window.innerHeight + window.pageYOffset >=
       document.documentElement.scrollHeight - 4;
-    if (atBottom) current = sections[sections.length - 1].link;
+    if (atBottom) current = ordered[ordered.length - 1].link;
     setActive(current);
   }
 

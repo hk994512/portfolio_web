@@ -541,8 +541,8 @@
 @media (max-width: 900px) {
   #hero {
     align-items: flex-start;
-    padding-top: calc(var(--nav-h) + 40px);
-    padding-bottom: 60px;
+    padding-top: calc(var(--nav-h) + 28px);
+    padding-bottom: 40px;
   }
 
   .hero-inner {

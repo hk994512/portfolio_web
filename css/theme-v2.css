@@ -163,11 +163,13 @@ body {
 }
 
 @keyframes nav-dot-blink {
+
   0%,
   100% {
     opacity: 1;
     box-shadow: 0 0 10px var(--accent);
   }
+
   50% {
     opacity: 0.25;
     box-shadow: 0 0 3px var(--accent);
@@ -207,10 +209,12 @@ body {
 }
 
 @keyframes nav-cursor-blink {
+
   0%,
   50% {
     opacity: 1;
   }
+
   50.01%,
   100% {
     opacity: 0;
@@ -303,9 +307,11 @@ body {
 .theme-toggle .icon-sun {
   display: none;
 }
+
 :root[data-theme="light"] .theme-toggle .icon-moon {
   display: none;
 }
+
 :root[data-theme="light"] .theme-toggle .icon-sun {
   display: block;
 }
@@ -685,8 +691,7 @@ body {
 }
 
 :root[data-theme="light"] .edu-row-icon img {
-  filter: invert(34%) sepia(85%) saturate(543%) hue-rotate(130deg)
-    brightness(92%) contrast(93%);
+  filter: invert(34%) sepia(85%) saturate(543%) hue-rotate(130deg) brightness(92%) contrast(93%);
 }
 
 :root[data-theme="light"] .edu-row-degree {
@@ -970,7 +975,9 @@ body {
    ══════════════════════════════════════════════════════════════ */
 
 #hero {
-  padding-top: clamp(130px, 18vh, 190px);
+  min-height: auto;
+  padding-top: clamp(96px, 12vh, 128px);
+  padding-bottom: clamp(40px, 5vw, 64px);
 }
 
 .hero-inner {
@@ -999,12 +1006,10 @@ body {
   margin-bottom: 24px;
   width: fit-content;
   max-width: 100%;
-  background: linear-gradient(
-    90deg,
-    var(--text) 0%,
-    var(--text) 55%,
-    var(--text-sec) 100%
-  );
+  background: linear-gradient(90deg,
+      var(--text) 0%,
+      var(--text) 55%,
+      var(--text-sec) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -1158,7 +1163,7 @@ body {
   min-width: 0;
 }
 
-.hero-card-item > div {
+.hero-card-item>div {
   min-width: 0;
 }
 
@@ -1550,12 +1555,15 @@ body {
   #navbar {
     transition: none;
   }
+
   .nav-cursor {
     animation: none;
   }
+
   .nav-logo-dot {
     animation: none;
   }
+
   .contact-form .form-submit .btn-spinner {
     animation: none;
   }
@@ -1727,7 +1735,8 @@ body {
   }
 
   #hero {
-    padding-top: 104px;
+    padding-top: 86px;
+    padding-bottom: 36px;
   }
 }
 
@@ -1772,6 +1781,7 @@ body {
     text-align: center;
   }
 }
+
 /* ══════════ Compact hero profile card ══════════ */
 .hero-inner {
   grid-template-columns: minmax(0, 1fr) 360px;
@@ -1867,6 +1877,7 @@ body {
     max-width: 400px;
   }
 }
+
 /* ══════════ Hero heading: left → right animation ══════════ */
 
 /* 1) Load par left se right reveal */
@@ -1877,14 +1888,12 @@ body {
     hero-shine 4s linear 1.4s infinite;
 
   /* 2) Chamak wala gradient (dark theme) */
-  background-image: linear-gradient(
-    90deg,
-    var(--text-sec) 0%,
-    var(--text) 25%,
-    var(--accent) 50%,
-    var(--text) 75%,
-    var(--text-sec) 100%
-  );
+  background-image: linear-gradient(90deg,
+      var(--text-sec) 0%,
+      var(--text) 25%,
+      var(--accent) 50%,
+      var(--text) 75%,
+      var(--text-sec) 100%);
   background-size: 200% 100%;
   background-repeat: repeat;
   -webkit-background-clip: text;
@@ -1894,14 +1903,12 @@ body {
 
 /* Light theme: same animation, light colors */
 :root[data-theme="light"] .hero-name {
-  background-image: linear-gradient(
-    90deg,
-    #475569 0%,
-    #0f172a 25%,
-    #0f766e 50%,
-    #0f172a 75%,
-    #475569 100%
-  );
+  background-image: linear-gradient(90deg,
+      #475569 0%,
+      #0f172a 25%,
+      #0f766e 50%,
+      #0f172a 75%,
+      #475569 100%);
   background-size: 200% 100%;
   background-repeat: repeat;
 }
@@ -1917,10 +1924,12 @@ body {
   from {
     background-position: 200% 0;
   }
+
   to {
     background-position: 0% 0;
   }
 }
+
 @media (prefers-reduced-motion: reduce) {
   .hero-name {
     clip-path: none;

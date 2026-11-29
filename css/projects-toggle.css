@@ -2,7 +2,7 @@
 .works-toggle-wrap {
   display: flex;
   justify-content: center;
-  margin-top: 40px;
+  margin-top: 24px;
 }
 
 .works-toggle {
@@ -31,7 +31,7 @@
 /* Small screens: full-width button */
 @media (max-width: 600px) {
   .works-toggle-wrap {
-    margin-top: 28px;
+    margin-top: 18px;
   }
 
   .works-toggle {
