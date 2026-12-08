@@ -282,3 +282,24 @@
 .work-card:hover .phone-scene-single .phone-mockup {
   transform: translateY(-8px) scale(1.04);
 }
+
+/* ── Transition delay utilities ── */
+.delay-50 {
+  transition-delay: 0.05s;
+}
+
+.delay-100 {
+  transition-delay: 0.1s;
+}
+
+.delay-150 {
+  transition-delay: 0.15s;
+}
+
+.delay-200 {
+  transition-delay: 0.2s;
+}
+
+.delay-250 {
+  transition-delay: 0.25s;
+}

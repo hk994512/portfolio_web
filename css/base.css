@@ -266,12 +266,12 @@ button {
 
 .contact-layout {
   display: grid;
-  grid-template-columns: 1fr minmax(0, 290px);
-  gap: 36px;
+  grid-template-columns: 1fr minmax(0, 280px);
+  gap: 32px;
   align-items: start;
   width: 100%;
-  max-width: 720px;
-  margin: 16px auto 0;
+  max-width: 100%;
+  margin: 0;
 }
 
 .contact-info {
@@ -344,7 +344,7 @@ button {
   flex-direction: column;
   gap: 8px;
   width: 100%;
-  max-width: 290px;
+  max-width: 280px;
 }
 
 /* light mode card */
@@ -551,7 +551,7 @@ button {
   }
 
   .contact-card {
-    max-width: 300px;
+    max-width: 100%;
     padding: 12px;
     gap: 7px;
   }

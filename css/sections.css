@@ -524,6 +524,7 @@
 
 #services .container,
 #works .container,
+#websites .container,
 #education .container,
 #contact .container {
   display: flex;
@@ -533,6 +534,7 @@
 
 #services .services-grid,
 #works .works-grid,
+#websites .works-grid,
 #education .edu-list,
 .contact-form {
   width: 100%;
